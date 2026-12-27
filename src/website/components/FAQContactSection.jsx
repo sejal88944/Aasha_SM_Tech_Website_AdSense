@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { collection, addDoc } from 'firebase/firestore';
 import db from '../../firebase/firestore';
+import { trackConfirmedLead } from '../../firebase/leadAnalytics';
 import './FAQContactSection.css';
 
 const FAQContactSection = () => {
@@ -58,6 +59,8 @@ const FAQContactSection = () => {
                 ...formData,
                 createdAt: new Date().toISOString()
             });
+
+            void trackConfirmedLead('faq_contact');
 
             // 2. Send Email via FormSubmit AJAX
             const emailData = new FormData();

@@ -3,6 +3,7 @@ import { MapPin, Phone, Mail } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import { motion } from 'framer-motion';
 import './Contact.css';
+import { trackContactResponse } from '../../firebase/leadAnalytics';
 
 const Contact = () => {
     const [loading, setLoading] = useState(false);
@@ -28,6 +29,7 @@ const Contact = () => {
             });
 
             if (response.ok) {
+                void trackContactResponse(response);
                 setSubmitted(true);
                 e.target.reset();
             } else {
