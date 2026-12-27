@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShieldCheck } from 'lucide-react';
 import './CookieConsent.css';
+import { startWebsiteAnalytics, stopWebsiteAnalytics } from '../../firebase/firebaseConfig';
 
 const CookieConsent = () => {
     const [isVisible, setIsVisible] = useState(false);
@@ -10,22 +11,26 @@ const CookieConsent = () => {
     useEffect(() => {
         // Check if user has already made a decision
         const consent = localStorage.getItem('aashasm_cookie_consent');
+        if (consent === 'accepted') void startWebsiteAnalytics();
         if (!consent) {
             // Delay rendering by 2000ms for a smoother, premium visual entry
             const timer = setTimeout(() => {
                 setIsVisible(true);
             }, 2000);
-            return () => clearTimeout(timer);
+            return () => { clearTimeout(timer); stopWebsiteAnalytics(); };
         }
+        return stopWebsiteAnalytics;
     }, []);
 
     const handleAccept = () => {
         localStorage.setItem('aashasm_cookie_consent', 'accepted');
+        void startWebsiteAnalytics();
         setIsVisible(false);
     };
 
     const handleDecline = () => {
         localStorage.setItem('aashasm_cookie_consent', 'declined');
+        stopWebsiteAnalytics();
         setIsVisible(false);
     };
 

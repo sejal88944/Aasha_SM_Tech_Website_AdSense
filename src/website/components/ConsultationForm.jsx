@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { collection, addDoc } from 'firebase/firestore';
 import db from '../../firebase/firestore';
+import { trackConfirmedLead } from '../../firebase/leadAnalytics';
 
 const ConsultationForm = () => {
     const [formData, setFormData] = useState({
@@ -29,6 +30,8 @@ const ConsultationForm = () => {
                 type: 'consultation_form',
                 createdAt: new Date().toISOString()
             });
+
+            void trackConfirmedLead('consultation_form');
 
             // 2. Send Email via FormSubmit AJAX
             const emailData = new FormData();

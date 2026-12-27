@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Send, User, Mail, Phone, MessageSquare } from 'lucide-react';
 import { collection, addDoc } from 'firebase/firestore';
 import db from '../../firebase/firestore';
+import { trackConfirmedLead } from '../../firebase/leadAnalytics';
 import './ConnectForm.css';
 
 const ConnectForm = ({ simple = false }) => {
@@ -32,6 +33,8 @@ const ConnectForm = ({ simple = false }) => {
                 type: 'connect_form',
                 createdAt: new Date().toISOString()
             });
+
+            void trackConfirmedLead('connect_form');
 
             // 2. Send Email via FormSubmit AJAX
             const emailData = new FormData();
